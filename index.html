@@ -1,0 +1,294 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="description" content="Beauty Studio — студия красоты премиум-класса. Косметология, SPA-программы, маникюр, стилист, лазерная эпиляция." />
+  <title>Beauty Studio — Студия красоты премиум-класса</title>
+  <link rel="icon" type="image/svg+xml" href="images/logo.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&family=Manrope:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <canvas id="gl-canvas"></canvas>
+  <canvas id="particle-canvas"></canvas>
+  <div class="grain-overlay"></div>
+
+  <nav class="navbar" id="navbar">
+    <div class="nav-inner">
+      <a href="#hero" class="nav-logo" data-scroll="0">
+        <img src="images/logo.svg" alt="Beauty Studio Logo" class="logo-img" />
+        <span class="logo-text">BEAUTY <span class="logo-accent">STUDIO</span></span>
+      </a>
+      <ul class="nav-links" id="nav-links">
+        <li><a href="#" data-scroll="1" class="nav-link">Услуги</a></li>
+        <li><a href="#" data-scroll="2" class="nav-link">Галерея</a></li>
+        <li><a href="#" data-scroll="3" class="nav-link">О студии</a></li>
+        <li><a href="#" data-scroll="4" class="nav-link">Преимущества</a></li>
+        <li><a href="#" data-scroll="5" class="nav-link nav-cta">Записаться</a></li>
+      </ul>
+      <button class="burger" id="burger" aria-label="Меню"><span></span><span></span><span></span></button>
+    </div>
+  </nav>
+
+  <div class="nav-scrim" id="nav-scrim" hidden></div>
+  <div class="nav-drawer" id="nav-drawer" hidden>
+    <button class="drawer-close" id="drawer-close" aria-label="Закрыть">✕</button>
+    <ul class="drawer-links" id="drawer-links">
+      <li><a href="#" data-scroll="1" class="drawer-link">Услуги</a></li>
+      <li><a href="#" data-scroll="2" class="drawer-link">Галерея</a></li>
+      <li><a href="#" data-scroll="3" class="drawer-link">О студии</a></li>
+      <li><a href="#" data-scroll="4" class="drawer-link">Преимущества</a></li>
+      <li><a href="#" data-scroll="5" class="drawer-link">Записаться</a></li>
+    </ul>
+    <div class="drawer-contacts">
+      <a href="#" target="_blank" class="drawer-social">Telegram</a>
+      <a href="#" target="_blank" class="drawer-social">Instagram</a>
+    </div>
+  </div>
+
+  <div id="ui-layer">
+    <div class="stage">
+
+      <!-- HERO -->
+      <section class="page is-active" data-index="0" id="hero">
+        <div class="page-inner hero-inner">
+          <img src="images/logo.svg" alt="Beauty Studio" class="hero-logo reveal-3d">
+          <div class="hero-badge reveal-3d">КОСМЕТОЛОГИЯ • SPA • СТИЛЬ</div>
+          <h1 class="hero-title reveal-3d"><span class="gradient-text">BEAUTY STUDIO</span></h1>
+          <p class="hero-subtitle reveal-3d">Искусство преображения. Премиальная косметология, SPA-ритуалы и индивидуальные программы ухода для вашей безупречности.</p>
+          <div class="hero-cta-group reveal-3d">
+            <a href="#" data-scroll="5" class="btn-primary">Записаться онлайн</a>
+            <a href="#" data-scroll="2" class="btn-outline">Наша студия</a>
+          </div>
+          <div class="hero-scroll-hint"><div class="scroll-line"></div><span>прокрутите</span></div>
+        </div>
+      </section>
+
+      <!-- SERVICES -->
+      <section class="page" data-index="1" id="services">
+        <div class="page-inner">
+          <div class="section-badge reveal-3d">Наши услуги</div>
+          <h2 class="section-title reveal-3d">Программы <span class="gradient-text">красоты</span></h2>
+          <p class="section-desc reveal-3d">Комплексный подход к вашей красоте — от аппаратной косметологии до расслабляющих SPA-ритуалов</p>
+          <div class="services-grid reveal-3d">
+            <div class="service-card">
+              <div class="service-icon">✨</div>
+              <h3>Косметология лица</h3>
+              <p>Чистка, пилинги, мезотерапия, биоревитализация. Аппаратные процедуры на оборудовании премиум-класса.</p>
+            </div>
+            <div class="service-card">
+              <div class="service-icon">💅</div>
+              <h3>Маникюр и педикюр</h3>
+              <p>Аппаратный и комбинированный маникюр. Дизайн ногтей, укрепление, наращивание. Премиум-покрытия.</p>
+            </div>
+            <div class="service-card">
+              <div class="service-icon">💆</div>
+              <h3>SPA-программы</h3>
+              <p>Массаж, обёртывания, ароматерапия. Авторские SPA-ритуалы для полного расслабления и восстановления.</p>
+            </div>
+            <div class="service-card">
+              <div class="service-icon">⚡</div>
+              <h3>Лазерная эпиляция</h3>
+              <p>Диодный лазер последнего поколения. Безболезненное удаление волос на любом типе кожи. Результат навсегда.</p>
+            </div>
+            <div class="service-card">
+              <div class="service-icon">💇</div>
+              <h3>Стилист и колорист</h3>
+              <p>Стрижки, окрашивание, укладки. Авторские техники airtouch, балаяж, шатуш от топ-стилистов.</p>
+            </div>
+            <div class="service-card">
+              <div class="service-icon">💎</div>
+              <h3>Инъекционная косметология</h3>
+              <p>Ботулинотерапия, контурная пластика, нитевой лифтинг. Сертифицированные врачи-косметологи.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- GALLERY -->
+      <section class="page" data-index="2" id="collections">
+        <div class="page-inner">
+          <div class="section-badge reveal-3d">Наше пространство</div>
+          <h2 class="section-title reveal-3d">Атмосфера <span class="gradient-text">Beauty Studio</span></h2>
+          <p class="section-desc reveal-3d">Каждая деталь интерьера создана для вашего комфорта и наслаждения процессом преображения.</p>
+          <div class="collections-grid reveal-3d">
+            <div class="collection-card card-large">
+              <img src="images/hero-coat.png" alt="Интерьер студии" class="collection-img" />
+              <div class="collection-overlay">
+                <span class="collection-label">Премиум-интерьер</span>
+                <h3>Зона релаксации</h3>
+                <p>Атмосфера спокойствия и роскоши с первых секунд</p>
+              </div>
+            </div>
+            <div class="collection-card card-medium">
+              <img src="images/hats.png" alt="SPA-кабинет" class="collection-img" />
+              <div class="collection-overlay">
+                <span class="collection-label">SPA-кабинет</span>
+                <h3>Пространство ухода</h3>
+                <p>Приватные кабинеты для индивидуальных процедур</p>
+              </div>
+            </div>
+            <div class="collection-card card-medium">
+              <img src="images/texture.png" alt="Косметика" class="collection-img" />
+              <div class="collection-overlay">
+                <span class="collection-label">Премиум-косметика</span>
+                <h3>Лучшие бренды</h3>
+                <p>Только сертифицированная профессиональная косметика</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- PROCESS -->
+      <section class="page" data-index="3" id="production">
+        <div class="page-inner">
+          <div class="section-badge reveal-3d">О студии</div>
+          <h2 class="section-title reveal-3d">Путь к<br><span class="gradient-text">совершенству</span></h2>
+          <p class="section-desc reveal-3d">Индивидуальный подход к каждому клиенту — от первой консультации до идеального результата</p>
+          <div class="production-layout reveal-3d">
+            <div class="production-image-wrap">
+              <img src="images/workshop.png" alt="Рабочее пространство" class="production-img" />
+            </div>
+            <div class="production-stats">
+              <div class="stat-card">
+                <span class="stat-number">8+</span>
+                <span class="stat-label">лет безупречной работы</span>
+              </div>
+              <div class="stat-card">
+                <span class="stat-number">5000+</span>
+                <span class="stat-label">довольных клиентов</span>
+              </div>
+              <div class="stat-card">
+                <span class="stat-number">100%</span>
+                <span class="stat-label">сертифицированная косметика</span>
+              </div>
+              <div class="stat-card">
+                <span class="stat-number">15+</span>
+                <span class="stat-label">мастеров в команде</span>
+              </div>
+              <div class="production-steps">
+                <div class="prod-step"><span class="step-num">01</span><span class="step-text">Консультация и диагностика кожи / волос</span></div>
+                <div class="prod-step"><span class="step-num">02</span><span class="step-text">Подбор индивидуальной программы ухода</span></div>
+                <div class="prod-step"><span class="step-num">03</span><span class="step-text">Процедура в приватном кабинете</span></div>
+                <div class="prod-step"><span class="step-num">04</span><span class="step-text">Рекомендации по домашнему уходу</span></div>
+                <div class="prod-step"><span class="step-num">05</span><span class="step-text">Контроль результата и коррекция</span></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ABOUT -->
+      <section class="page" data-index="4" id="about">
+        <div class="page-inner">
+          <div class="section-badge reveal-3d">Почему мы</div>
+          <h2 class="section-title reveal-3d">Почему выбирают<br><span class="gradient-text">Beauty Studio</span></h2>
+          <p class="section-desc reveal-3d">Мы создаём пространство, где красота встречается с наукой и заботой</p>
+          <div class="about-grid reveal-3d">
+            <div class="about-card">
+              <div class="about-icon">👩‍⚕️</div>
+              <h3>Сертифицированные мастера</h3>
+              <p>Все специалисты с медицинским образованием и международными сертификатами. Регулярное повышение квалификации.</p>
+            </div>
+            <div class="about-card">
+              <div class="about-icon">🧴</div>
+              <h3>Премиум-косметика</h3>
+              <p>Работаем только с топовыми брендами: Dermaceutic, Mesoestetic, Holy Land, Christina. Никаких компромиссов.</p>
+            </div>
+            <div class="about-card">
+              <div class="about-icon">🛡️</div>
+              <h3>Стерильность и безопасность</h3>
+              <p>Одноразовые материалы, автоклавирование инструментов, сертифицированные препараты с проверкой каждой партии.</p>
+            </div>
+            <div class="about-card">
+              <div class="about-icon">🎯</div>
+              <h3>Персональные программы</h3>
+              <p>Не шаблонный подход, а индивидуальная стратегия красоты. Ведём каждого клиента к его идеальному результату.</p>
+            </div>
+          </div>
+          <div class="about-cta reveal-3d">
+            <a href="#" target="_blank" class="btn-primary">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C5.373 0 0 5.373 0 12s5.373 12 12 12 12-5.373 12-12S18.627 0 12 0zm5.562 8.248l-1.97 9.289c-.145.658-.537.818-1.084.508l-3-2.21-1.447 1.394c-.16.16-.295.295-.605.295l.213-3.053 5.56-5.023c.242-.213-.054-.333-.373-.12L7.16 14.26l-2.962-.924c-.643-.204-.657-.643.136-.953l11.57-4.461c.537-.194 1.006.131.658.326z"/></svg>
+              Написать в Telegram
+            </a>
+            <a href="#" target="_blank" class="btn-outline">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg>
+              Instagram
+            </a>
+          </div>
+        </div>
+      </section>
+
+      <!-- CONTACT -->
+      <section class="page" data-index="5" id="contact">
+        <div class="page-inner">
+          <div class="section-badge reveal-3d">Запись</div>
+          <h2 class="section-title reveal-3d">Запишитесь на <span class="gradient-text">процедуру</span></h2>
+          <p class="section-desc reveal-3d">Оставьте заявку — мы подберём удобное время и мастера специально для вас</p>
+          <div class="contact-layout reveal-3d">
+            <div class="contact-form-wrap">
+              <form class="contact-form" id="contact-form">
+                <div class="form-group">
+                  <label for="name">Ваше имя</label>
+                  <input type="text" id="name" name="name" placeholder="Как к вам обращаться?" required />
+                </div>
+                <div class="form-group">
+                  <label for="phone">Телефон или Telegram</label>
+                  <input type="text" id="phone" name="phone" placeholder="+7 (___) ___-__-__" required />
+                </div>
+                <div class="form-group">
+                  <label for="interest">Интересующая услуга</label>
+                  <select id="interest" name="interest">
+                    <option value="">Выберите услугу</option>
+                    <option>Косметология лица</option>
+                    <option>Маникюр / Педикюр</option>
+                    <option>SPA-программа</option>
+                    <option>Лазерная эпиляция</option>
+                    <option>Стрижка / Окрашивание</option>
+                    <option>Инъекционная косметология</option>
+                    <option>Комплексная программа</option>
+                    <option>Другое</option>
+                  </select>
+                </div>
+                <div class="form-group">
+                  <label for="message">Пожелания</label>
+                  <textarea id="message" name="message" rows="3" placeholder="Удобная дата, время, предпочтения по мастеру..."></textarea>
+                </div>
+                <button type="submit" class="btn-primary form-submit">Записаться<span class="btn-arrow">→</span></button>
+              </form>
+            </div>
+            <div class="contact-info-wrap">
+              <div class="contact-info-card">
+                <h3>Контакты</h3>
+                <div class="contact-item"><span class="contact-icon">📱</span><div><strong>Telegram</strong><a href="#" target="_blank">ВАШ КОНТАКТ</a></div></div>
+                <div class="contact-item"><span class="contact-icon">📸</span><div><strong>Instagram</strong><a href="#" target="_blank">ВАШ КОНТАКТ</a></div></div>
+                <div class="contact-item"><span class="contact-icon">📍</span><div><strong>Адрес</strong><span>ул. Центральная, 1 — ваш город</span></div></div>
+                <div class="contact-item"><span class="contact-icon">⏰</span><div><strong>Режим работы</strong><span>Ежедневно: 9:00 – 21:00</span></div></div>
+              </div>
+              <div class="contact-promise-card">
+                <div class="promise-icon">✦</div>
+                <h4>Наше обещание</h4>
+                <p>Перезвоним в течение 15 минут. Первая консультация и диагностика кожи — бесплатно.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div style="text-align:center;margin-top:32px"><a href="https://globalteamgroup.github.io/global-plus/#page-4" class="btn-outline" style="font-size:16px;padding:14px 40px;display:inline-block;text-decoration:none">ВЕРНУТЬСЯ НА ГЛАВНУЮ</a></div>
+        <footer class="footer">
+          <div class="footer-inner">
+            <span class="footer-logo">BEAUTY STUDIO</span>
+            <span class="footer-copy">© 2025 BEAUTY STUDIO. Студия красоты премиум-класса.</span>
+            <div class="footer-socials"><a href="#" target="_blank">TG</a><a href="#" target="_blank">IG</a></div>
+          </div>
+        </footer>
+      </section>
+
+    </div>
+  </div>
+  <script src="app.js"></script>
+</body>
+</html>
